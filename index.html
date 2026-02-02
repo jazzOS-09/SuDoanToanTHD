@@ -1,28 +1,53 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 
 <body style="margin:0;background:black;overflow:hidden">
 
 <video 
   id="vid"
-  src="https://pub-xxxxx.r2.dev/demo.mp4"
   autoplay
   muted
-  loop
   playsinline
   style="width:100vw;height:100vh;object-fit:contain">
 </video>
 
 <script>
+const playlist = [
+  "xngoc_1.mp4",
+  "xngoc_2.mp4",
+  "xngoc_3.mp4"
+];
+
+let i = 0;
 const v = document.getElementById("vid");
 
-// cấm pause
-v.addEventListener("pause", () => v.play());
+// preload file tiếp theo
+const preload = (src) => {
+  const link = document.createElement("link");
+  link.rel = "preload";
+  link.as = "video";
+  link.href = src;
+  document.head.appendChild(link);
+};
 
-// ép fullscreen
+function play(index) {
+  v.src = playlist[index];
+  v.load();
+  v.play();
+  preload(playlist[index + 1]);
+}
+
+v.onended = () => {
+  i = (i + 1) % playlist.length;
+  play(i);
+};
+
+play(i);
+
+// iOS full screen
 document.body.addEventListener("click", () => {
   if (v.requestFullscreen) v.requestFullscreen();
   else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
