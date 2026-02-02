@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body style="margin:0;background:black;overflow:hidden">
+
+<video 
+  id="vid"
+  src="https://pub-xxxxx.r2.dev/demo.mp4"
+  autoplay
+  muted
+  loop
+  playsinline
+  style="width:100vw;height:100vh;object-fit:contain">
+</video>
+
+<script>
+const v = document.getElementById("vid");
+
+// cấm pause
+v.addEventListener("pause", () => v.play());
+
+// ép fullscreen
+document.body.addEventListener("click", () => {
+  if (v.requestFullscreen) v.requestFullscreen();
+  else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+});
+</script>
+
+</body>
+</html>
